@@ -1,0 +1,64 @@
+{% extends 'todos/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h2>{{ todo.title }}</h2>
+            </div>
+            <div class="card-body">
+                {% if todo.is_completed %}
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i> This TODO is completed
+                    </div>
+                {% endif %}
+                
+                {% if todo.description %}
+                    <p class="card-text">{{ todo.description }}</p>
+                {% endif %}
+                
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <strong>Status:</strong> 
+                        {% if todo.is_completed %}
+                            <span class="badge bg-success">Completed</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% endif %}
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Created:</strong> {{ todo.created_at }}
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Last Updated:</strong> {{ todo.updated_at }}
+                    </li>
+                    {% if todo.due_date %}
+                        <li class="list-group-item">
+                            <strong>Due Date:</strong> {{ todo.due_date }}
+                            {% if todo.due_date < today and not todo.is_completed %}
+                                <span class="badge bg-warning text-dark">Overdue</span>
+                            {% endif %}
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'todo_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to List
+                </a>
+                <a href="{% url 'todo_toggle_complete' todo.pk %}" 
+                   class="btn {% if todo.is_completed %}btn-warning{% else %}btn-success{% endif %}">
+                    {% if todo.is_completed %}Mark Incomplete{% else %}Mark Complete{% endif %}
+                </a>
+                <a href="{% url 'todo_edit' todo.pk %}" class="btn btn-primary">
+                    <i class="fas fa-edit"></i> Edit
+                </a>
+                <a href="{% url 'todo_delete' todo.pk %}" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Delete
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

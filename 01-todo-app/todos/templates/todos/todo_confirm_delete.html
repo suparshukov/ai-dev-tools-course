@@ -1,0 +1,29 @@
+{% extends 'todos/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h2>Delete TODO</h2>
+            </div>
+            <div class="card-body">
+                <p>Are you sure you want to delete the following TODO?</p>
+                
+                <div class="alert alert-warning">
+                    <h5>{{ todo.title }}</h5>
+                    {% if todo.description %}
+                        <p>{{ todo.description|truncatewords:20 }}</p>
+                    {% endif %}
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                    <a href="{% url 'home' %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
